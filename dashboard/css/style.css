@@ -185,6 +185,8 @@ code,
 
 p code,
 li code,
+td code,
+th code,
 .range {
   white-space: nowrap;
 }
@@ -604,6 +606,25 @@ circle.point {
   th,
   td {
     padding-right: 8px;
+  }
+
+  /* Options and addresses do not break, so the explanation goes below them. */
+  table:has(tbody th code) tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    padding-block: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  table:has(tbody th code) :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+
+  table:has(tbody th code) td:last-child,
+  table:has(tbody th code) thead th:last-child {
+    grid-column: 1 / -1;
   }
 
   .mono {
