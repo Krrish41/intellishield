@@ -40,10 +40,11 @@ export function flood() {
     note,
   );
 
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let scene;
   try {
     scene = new Scene(canvas);
+    calm ||= scene.slow;
   } catch {
     note.textContent = "The picture needs WebGL 2, which this browser does not offer. The lever and the numbers work without it. " + origin;
   }
@@ -67,6 +68,10 @@ export function flood() {
   let visible = true;
   let frame = 0;
   let written = 0;
+  let timer = 0;
+  /** Durations of the first pictures, to find out whether this computer is fast enough */
+  let first = [];
+  let redraw = false;
 
   const ask = (more = {}) => {
     busy = true;
@@ -81,7 +86,12 @@ export function flood() {
       waiting.at(-1).at = 0;
     }
     you = data.you;
-    if (still.matches) requestAnimationFrame(stillPicture);
+    if (redraw && data.at >= now) {
+      redraw = false;
+      arrivals();
+      if (scene) scene.pressure = lever.value / 150;
+      scene?.draw(now, 0.016);
+    }
   };
   worker.onerror = () => (answer.textContent = "The simulation could not be loaded. Check the connection and load the page again.");
 
@@ -123,8 +133,18 @@ export function flood() {
 
   function step(time) {
     frame = requestAnimationFrame(step);
+    if (first.length < 11 && first.push(time - before) === 11) {
+      // The first one also holds the start of the graphics card.
+      if (first.slice(1).sort((a, b) => a - b)[5] >= 80) return beCalm();
+    }
     const passed = Math.min(0.05, (time - before) / 1000);
     before = time;
+    tick(passed);
+    scene?.draw(now, passed);
+  }
+
+  /** Everything but the picture */
+  function tick(passed) {
     now += passed;
     if (holding) owed += passed * YOUR_RATE;
     if (!busy && now - asked > 0.15) {
@@ -136,23 +156,26 @@ export function flood() {
       written = now;
       write();
     }
-    scene?.draw(now, passed);
   }
 
-  /** With reduced motion: one picture out of the middle, renewed when the lever moves. */
-  function stillPicture() {
-    now += 0.35;
-    arrivals();
-    write();
-    if (scene) scene.pressure = lever.value / 150;
-    scene?.draw(now, 0.016);
-    if (now < 2) ask();
+  /** One picture out of the middle, renewed when the lever moves. The numbers go on. */
+  function newPicture() {
+    now += 3;
+    redraw = true;
+    ask();
+  }
+  function beCalm() {
+    calm = true;
+    newPicture();
+    run();
   }
 
   function run() {
     cancelAnimationFrame(frame);
-    if (still.matches) ask();
-    else if (visible && !document.hidden) frame = requestAnimationFrame((time) => ((before = time), step(time)));
+    clearInterval(timer);
+    if (!visible || document.hidden) return;
+    if (calm) timer = setInterval(tick, 250, 0.25);
+    else frame = requestAnimationFrame((time) => ((before = time), step(time)));
   }
 
   function press(event) {
@@ -202,10 +225,7 @@ export function flood() {
   });
   lever.addEventListener("input", () => {
     worker.postMessage({ level: lever.value / 100 });
-    if (still.matches) {
-      now += LEAD;
-      ask();
-    }
+    if (calm) newPicture();
   });
   addEventListener("pointerup", release);
   addEventListener("pointercancel", stop);
@@ -216,11 +236,13 @@ export function flood() {
     run();
   });
   watcher.observe(element);
+  if (calm) newPicture();
 
   return {
     element,
     leave() {
       cancelAnimationFrame(frame);
+      clearInterval(timer);
       stop();
       watcher.disconnect();
       worker.terminate();

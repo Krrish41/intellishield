@@ -209,9 +209,9 @@ float noise(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.54
 void main() {
   float y = at.y - horizon;
   vec3 high = vec3(0.012, 0.055, 0.082), low = vec3(0.03, 0.17, 0.205), sea = vec3(0.008, 0.05, 0.07);
-  vec3 c = y > 0.0 ? mix(low, high, smoothstep(0.0, 1.1, y)) : mix(low * 0.62, sea, smoothstep(0.0, 0.5, -y));
+  vec3 c = y > 0.0 ? mix(low, high, smoothstep(0.0, 1.1, y)) : mix(low, sea * 0.8, smoothstep(0.0, 0.42, -y));
   c += vec3(0.16, 0.035, 0.02) * pressure * exp(-pow(y * 2.6, 2.0)) * smoothstep(0.5, -1.0, at.x);
-  if (y < 0.0) c *= 1.0 + 0.1 * sin(260.0 * pow(-y, 0.55) + sin(at.x * 7.0 + now * 0.5) * 2.0) * smoothstep(0.0, 0.06, -y);
+  if (y < 0.0) c *= 1.0 + 0.1 * sin(260.0 * pow(-y, 0.55) + sin(at.x * 7.0 + now * 0.5) * 2.0) * smoothstep(0.0, 0.25, -y);
   result = vec4(c + (noise(gl_FragCoord.xy) - 0.5) / 160.0, 1.0);
 }`;
 
@@ -221,6 +221,9 @@ export class Scene {
     if (!gl) throw new Error("no WebGL 2");
     this.gl = gl;
     this.canvas = canvas;
+    const names = gl.getExtension("WEBGL_debug_renderer_info");
+    /** Without a graphics card the processor draws, and that is too slow for a moving picture. */
+    this.slow = /swiftshader|llvmpipe|basic render|software/i.test(names ? gl.getParameter(names.UNMASKED_RENDERER_WEBGL) : "");
     this.programs = {
       sky: program(gl, SKY_VERTEX, SKY_FRAGMENT),
       wall: program(gl, WALL_VERTEX, WALL_FRAGMENT),
