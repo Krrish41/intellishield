@@ -6,6 +6,10 @@ It is a university project about one question: how much can a proxy tell from be
 
 **Try it:** [krrish41.github.io/intellishield](https://krrish41.github.io/intellishield/). The public page has no server behind it, so its console runs on sample data in your browser, with the same rules and the same model. Started on your computer, the console shows real requests.
 
+![Start page: red lights bounce off a glass shield, yellow ones pass through to lit windows](docs/images/start-page.jpg)
+
+The start page is a simulation. Every light is one request, a lever sets the strength of the attack, and you can send requests yourself until you are blocked. This is the console:
+
 ![Console with two blocked clients, one slowed down and two normal ones](docs/images/console.png)
 
 ## Start it
@@ -138,7 +142,7 @@ Measured on 31 December 2026 with `python benchmark/measure.py` on a laptop with
 cargo test --manifest-path proxy/Cargo.toml    # rules, limits, and attacks over real sockets
 pip install -r requirements-training.txt
 python -m unittest discover -s tests           # model, evaluation, Python services
-node --test                                    # the browser version of rules and model
+node --test                                    # the browser version of rules and model, and the start page
 ```
 
 The three languages share test cases in `tests/fixtures`, so rules and scores can't drift apart. To repeat the results: `python -m ml_engine.train`, `python -m ml_engine.evaluate` (downloads 280 MB of the library log) and `python benchmark/measure.py`.
@@ -147,4 +151,4 @@ The three languages share test cases in `tests/fixtures`, so rules and scores ca
 
 **Krrish Ranjan**, School of Computer Science and Engineering, VIT Vellore ([krrish41@gmail.com](mailto:krrish41@gmail.com))
 
-[MIT License](LICENSE)
+[MIT License](LICENSE). The font Archivo in `dashboard/fonts` has its own license, the [SIL Open Font License](dashboard/fonts/OFL.txt).

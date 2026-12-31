@@ -19,6 +19,7 @@ async function show() {
   const mine = ++turn;
   leave();
   leave = () => {};
+  document.body.classList.toggle("on-scene", page?.path === "overview");
   nav.replaceChildren(
     ...PAGES.map((p) => h("a", { href: `#/${p.path}`, "aria-current": p === page ? "page" : null }, p.name)),
   );
@@ -37,6 +38,7 @@ async function show() {
     scrollTo(0, 0);
   } catch (error) {
     if (mine !== turn) return;
+    document.body.classList.remove("on-scene");
     main.replaceChildren(
       h("h1", {}, page.name),
       h("p", { role: "alert" }, `This page could not be loaded (${error.message}). Check the connection, then `, h("button", { onclick: show }, "load it again")),

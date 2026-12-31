@@ -1,3 +1,11 @@
+@font-face {
+  font-family: Archivo;
+  src: url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --page: #f5f6f8;
@@ -37,7 +45,7 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--text);
-  font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font: 16px/1.55 Archivo, "Segoe UI", system-ui, sans-serif;
 }
 
 a {

@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { Flood } from "../dashboard/js/flood/clients.js";
+import { FIELDS, YOU, YOUR_RATE } from "../dashboard/js/flood/shared.js";
 import { BLOCK_SECONDS, bucketShare, features, Forest, ruleScore } from "../dashboard/js/model.js";
 import { Simulation } from "../dashboard/js/simulation.js";
 import { KINDS } from "../dashboard/js/traffic.js";
@@ -73,4 +75,41 @@ test("the sample fills the lists and the chart", () => {
   assert.ok(clients.some((c) => c.tier === "Blocked") && clients.some((c) => c.tier === "Clean"));
   assert.ok(events.length > 50 && history.length > 80);
   assert.ok(totals.forwarded > 0 && totals.throttled > 0 && totals.blocked > 0);
+});
+
+function lightsOf(flood) {
+  const lights = [];
+  for (let i = 0; i < flood.lights.length; i += FIELDS) lights.push({ who: flood.lights[i + 1], refused: flood.lights[i + 2] > 0 });
+  return lights;
+}
+
+test("on the start page people pass and bots are refused", () => {
+  const flood = new Flood(forest);
+  flood.begin(1, 0);
+  for (let now = 0.5; now <= 30; now += 0.5) flood.advance(now);
+  const lights = lightsOf(flood);
+  assert.equal(lights.filter((l) => l.who === 0 && l.refused).length, 0);
+  assert.ok(lights.filter((l) => l.who === 0).length > 100);
+  assert.ok(lights.filter((l) => l.who === 1 && l.refused).length > 1000);
+});
+
+test("on the start page clicking gets through and holding gets you blocked", () => {
+  const flood = new Flood(forest);
+  flood.begin(0, 0);
+  for (const now of [0.6, 1.4, 1.8, 3.1, 3.7]) {
+    flood.advance(now);
+    flood.yours(1);
+  }
+  flood.advance(5);
+  assert.equal(flood.you().passed, 5);
+  let now = 5;
+  while (now < 15 && !flood.you().blockedFor) {
+    flood.yours(YOUR_RATE / 5);
+    flood.advance((now += 0.2));
+  }
+  assert.ok(now < 11, `blocked after ${now - 5} seconds`);
+  assert.equal(flood.you().rule, "flood");
+  assert.ok(lightsOf(flood).some((l) => l.who === YOU && l.refused));
+  flood.forgive();
+  assert.equal(flood.you(), null);
 });

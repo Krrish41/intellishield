@@ -40,9 +40,14 @@ export class Simulation {
   start(id, now) {
     const kind = KINDS.find((k) => k.id === id);
     const ip = addressOf(kind, ++this.started);
-    for (const request of kind.make(RUN_SECONDS)) this.due.push({ ...request, ip, t: now + request.t });
-    this.due.sort((a, b) => a.t - b.t);
+    this.plan(kind.make(RUN_SECONDS), ip, now);
     return ip;
+  }
+
+  /** Lets an address send these requests, their times counted from `now`. */
+  plan(requests, ip, now) {
+    for (const request of requests) this.due.push({ ...request, ip, t: now + request.t });
+    this.due.sort((a, b) => a.t - b.t);
   }
 
   stop() {
@@ -94,6 +99,7 @@ export class Simulation {
     client.window.push({ ...request, answered: action === "forward" });
     this.recent.unshift({ time_ms: performance.timeOrigin + t * 1000, ip, method: request.method, path: request.path, status, action });
     this.recent.length = Math.min(this.recent.length, KEEP_EVENTS);
+    return action;
   }
 
   scoreAll(now) {
