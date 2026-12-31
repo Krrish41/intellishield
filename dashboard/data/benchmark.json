@@ -1,0 +1,120 @@
+{
+  "measured": "2026-12-31",
+  "script": "python benchmark/measure.py",
+  "computer": "12th Gen Intel(R) Core(TM) i7-12700H",
+  "system": "Docker Desktop 4.103.0 (249122), Linux 6.18.58.1-microsoft-standard-WSL2",
+  "setup": "Two CPUs each for the server, the proxy with its model worker, and the load. 64 connections at full load, answers of 42 bytes",
+  "rounds": 5,
+  "overhead": {
+    "direct": {
+      "requests_per_second": {
+        "median": 144062.974,
+        "lowest": 115745.079,
+        "highest": 162700.348
+      },
+      "p99_ms_at_full_load": {
+        "median": 2.756,
+        "lowest": 1.001,
+        "highest": 3.707
+      },
+      "p50_ms_one_at_a_time": {
+        "median": 0.091,
+        "lowest": 0.048,
+        "highest": 0.122
+      },
+      "p99_ms_one_at_a_time": {
+        "median": 0.553,
+        "lowest": 0.318,
+        "highest": 1.072
+      }
+    },
+    "intellishield": {
+      "requests_per_second": {
+        "median": 42012.159,
+        "lowest": 29655.106,
+        "highest": 43213.236
+      },
+      "p99_ms_at_full_load": {
+        "median": 4.739,
+        "lowest": 4.052,
+        "highest": 8.035
+      },
+      "p50_ms_one_at_a_time": {
+        "median": 0.147,
+        "lowest": 0.132,
+        "highest": 0.299
+      },
+      "p99_ms_one_at_a_time": {
+        "median": 1.198,
+        "lowest": 0.58,
+        "highest": 1.986
+      }
+    },
+    "nginx": {
+      "requests_per_second": {
+        "median": 57029.226,
+        "lowest": 56519.522,
+        "highest": 63739.394
+      },
+      "p99_ms_at_full_load": {
+        "median": 7.284,
+        "lowest": 6.014,
+        "highest": 9.185
+      },
+      "p50_ms_one_at_a_time": {
+        "median": 0.153,
+        "lowest": 0.113,
+        "highest": 0.334
+      },
+      "p99_ms_one_at_a_time": {
+        "median": 0.991,
+        "lowest": 0.305,
+        "highest": 5.148
+      }
+    }
+  },
+  "visitor_during_flood": {
+    "no flood": {
+      "visitor_p50_ms": {
+        "median": 0.458,
+        "lowest": 0.357,
+        "highest": 0.699
+      },
+      "visitor_p99_ms": {
+        "median": 1.616,
+        "lowest": 0.82,
+        "highest": 12.665
+      },
+      "visitor_requests": 3978,
+      "visitor_requests_per_second": 198.6
+    },
+    "flood": {
+      "visitor_p50_ms": {
+        "median": 8.561,
+        "lowest": 7.621,
+        "highest": 12.497
+      },
+      "visitor_p99_ms": {
+        "median": 47.501,
+        "lowest": 32.933,
+        "highest": 83.72
+      },
+      "visitor_requests": 3542,
+      "visitor_requests_per_second": 176.8
+    },
+    "flood, with proxy": {
+      "visitor_p50_ms": {
+        "median": 0.684,
+        "lowest": 0.49,
+        "highest": 3.15
+      },
+      "visitor_p99_ms": {
+        "median": 5.743,
+        "lowest": 3.072,
+        "highest": 41.869
+      },
+      "visitor_requests": 3894,
+      "visitor_requests_per_second": 194.1
+    }
+  }
+}

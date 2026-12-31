@@ -1,0 +1,68 @@
+# Used by measure.py. Nothing here is open to the outside.
+name: intellishield-benchmark
+
+services:
+  # Answers as fast as it can, so that the proxies are the slowest part
+  upstream:
+    image: nginx:1.29-alpine
+    container_name: intellishield-bench-upstream
+    volumes: ["./upstream.conf:/etc/nginx/nginx.conf:ro"]
+    cpuset: "0-1"
+
+  shop:
+    image: intellishield-services
+    container_name: intellishield-bench-shop
+    command: python -m mock_backend.server --host 0.0.0.0
+    cpuset: "0-1"
+
+  worker:
+    image: intellishield-services
+    container_name: intellishield-bench-worker
+    command: python -m ml_engine.worker --host 0.0.0.0
+    # On the CPUs of the proxy, because it is part of what the protection costs
+    cpuset: "2-3"
+
+  nginx:
+    image: nginx:1.29-alpine
+    container_name: intellishield-bench-nginx
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
+    depends_on: [upstream]
+    cpuset: "2-3"
+
+  intellishield: &proxy
+    build: { context: .., target: proxy }
+    image: intellishield-proxy
+    container_name: intellishield-bench-proxy
+    depends_on: [upstream, worker]
+    cpuset: "2-3"
+    environment: &settings
+      INTELLISHIELD_UPSTREAM: http://upstream:8000
+      INTELLISHIELD_ML_WORKER: http://worker:5001
+      INTELLISHIELD_TRUSTED_PROXIES: 172.31.241.10
+
+  intellishield-shop:
+    <<: *proxy
+    container_name: intellishield-bench-shop-proxy
+    depends_on: [shop, worker]
+    environment:
+      <<: *settings
+      INTELLISHIELD_UPSTREAM: http://shop:3000
+
+  load:
+    build: { dockerfile_inline: "FROM alpine:3.22\nRUN apk add --no-cache wrk\n" }
+    image: intellishield-bench-load
+    container_name: intellishield-bench-load
+    command: sleep infinity
+    init: true
+    volumes: ["./clients.lua:/clients.lua:ro", "./visitors.lua:/visitors.lua:ro"]
+    cpuset: "4-5"
+    networks:
+      default:
+        ipv4_address: 172.31.241.10
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.31.241.0/24
+          ip_range: 172.31.241.128/25
