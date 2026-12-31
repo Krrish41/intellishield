@@ -1,0 +1,36 @@
+[package]
+name = "intellishield-proxy"
+version = "0.2.0"
+edition = "2021"
+authors = ["Krrish Ranjan"]
+description = "HTTP reverse proxy that scores how each client behaves and tightens its rate limit"
+license = "MIT"
+publish = false
+
+[lib]
+name = "intellishield_proxy"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+bytes = "1"
+clap = { version = "4", features = ["derive", "env"] }
+dashmap = "6"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["client", "http1", "server"] }
+hyper-util = { version = "0.1", features = ["client", "client-legacy", "http1", "server", "server-graceful", "tokio"] }
+ipnet = "2"
+pin-project-lite = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sync_wrapper = "1"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tower-http = { version = "0.6", features = ["fs", "timeout"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["io-util", "test-util"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
