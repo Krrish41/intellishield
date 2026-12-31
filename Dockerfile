@@ -1,29 +1,24 @@
-FROM python:3.11-slim
+FROM rust:1-slim AS build
+WORKDIR /src
+COPY proxy/Cargo.toml proxy/Cargo.lock ./
+COPY proxy/src src
+RUN cargo build --release --locked
 
+# Python services of the demo: shop, model worker and simulator
+FROM python:3.13-slim AS services
 WORKDIR /app
-
-# Install system dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
-
-# Install Python requirements
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+COPY ml_engine ml_engine
+COPY mock_backend mock_backend
+COPY simulator simulator
+COPY dashboard/data/forest.json dashboard/data/forest.json
+USER nobody
 
-# Copy application source
-COPY . .
-
-# Expose proxy ingress port
-EXPOSE 8080
-
-# Environment defaults
-ENV PORT=8080
-ENV PYTHONUNBUFFERED=1
-
-# Healthcheck
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -f http://127.0.0.1:${PORT}/intellishield/health || exit 1
-
-# Launch IntelliShield multi-tier architecture
-CMD ["python", "Industrial Project/run_intellishield.py", "--start"]
+FROM debian:trixie-slim AS proxy
+COPY --from=build /src/target/release/intellishield-proxy /usr/local/bin/
+COPY dashboard /srv/dashboard
+ENV INTELLISHIELD_DASHBOARD_DIR=/srv/dashboard
+USER nobody
+EXPOSE 8080 8081
+CMD ["intellishield-proxy"]

@@ -1,19 +1,56 @@
-version: '3.8'
+# docker compose up --build
+# Shop through the proxy: http://localhost:8080/api/v1/products
+# Dashboard:              http://localhost:8081/dashboard/
+name: intellishield
+
+x-service: &service
+  build: { context: ., target: services }
+  image: intellishield-services
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
 
 services:
-  intellishield:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: intellishield-gateway
+  proxy:
+    <<: *service
+    build: { context: ., target: proxy }
+    image: intellishield-proxy
+    container_name: intellishield-proxy
+    depends_on: [shop, worker]
     ports:
-      - "8080:8080"
+      - "${INTELLISHIELD_PORT:-8080}:8080"
+      # The dashboard shows client addresses. It stays on this computer.
+      - "127.0.0.1:${INTELLISHIELD_ADMIN_PORT:-8081}:8081"
     environment:
-      - PORT=8080
-      - PYTHONUNBUFFERED=1
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://127.0.0.1:8080/intellishield/health"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
+      INTELLISHIELD_ADMIN_BIND: 0.0.0.0:8081
+      INTELLISHIELD_UPSTREAM: http://shop:3000
+      INTELLISHIELD_ML_WORKER: http://worker:5001
+      INTELLISHIELD_SIMULATOR: http://simulator:5002
+      # Only the simulator may choose client addresses
+      INTELLISHIELD_TRUSTED_PROXIES: 172.31.240.10
+
+  shop:
+    <<: *service
+    container_name: intellishield-shop
+    command: python -m mock_backend.server --host 0.0.0.0
+
+  worker:
+    <<: *service
+    container_name: intellishield-worker
+    command: python -m ml_engine.worker --host 0.0.0.0
+
+  simulator:
+    <<: *service
+    container_name: intellishield-simulator
+    command: python -m simulator.server --host 0.0.0.0 --proxy proxy:8080
+    networks:
+      default:
+        ipv4_address: 172.31.240.10
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.31.240.0/24
+          ip_range: 172.31.240.128/25

@@ -1,0 +1,10 @@
+*
+!proxy/Cargo.toml
+!proxy/Cargo.lock
+!proxy/src
+!dashboard
+!ml_engine/*.py
+!mock_backend/*.py
+!simulator/*.py
+!requirements.txt
+**/__pycache__
