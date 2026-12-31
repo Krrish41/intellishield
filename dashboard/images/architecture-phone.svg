@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 450" font-family="Segoe UI, system-ui, Arial, sans-serif" font-size="14.5" fill="#17202b">
+  <title>How a request passes through IntelliShield</title>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#17202b" />
+    </marker>
+  </defs>
+  <rect width="328" height="450" fill="#ffffff" />
+  <g fill="#ffffff" stroke="#17202b" stroke-width="1.5">
+    <rect x="10" y="12" width="148" height="60" rx="4" />
+    <rect x="174" y="12" width="144" height="60" rx="4" />
+    <rect x="10" y="152" width="308" height="122" rx="4" stroke="#0b6fa8" stroke-width="2.5" />
+    <rect x="10" y="354" width="132" height="82" rx="4" />
+    <rect x="158" y="354" width="160" height="82" rx="4" />
+  </g>
+  <g text-anchor="middle">
+    <g font-weight="600">
+      <text x="84" y="38">Client</text>
+      <text x="246" y="38">Console</text>
+      <text x="164" y="180">IntelliShield proxy</text>
+      <text x="76" y="390">Web server</text>
+      <text x="238" y="380">Model worker</text>
+    </g>
+    <text x="84" y="58">browser or bot</text>
+    <text x="246" y="58">in the browser</text>
+    <text x="164" y="201">Rust, port 8080</text>
+    <text x="164" y="230">checks the request, then takes a</text>
+    <text x="164" y="250">token from the bucket or refuses</text>
+    <text x="76" y="411">port 3000</text>
+    <text x="238" y="401">Isolation Forest</text>
+    <text x="238" y="421">Python, port 5001</text>
+  </g>
+  <g fill="none" stroke="#17202b" stroke-width="1.5" marker-end="url(#tip)">
+    <path d="M24 73V149" />
+    <path d="M80 151V75" stroke-dasharray="5 4" />
+    <path d="M206 73V149" />
+    <path d="M24 276V351" />
+    <path d="M80 353V278" stroke-dasharray="5 4" />
+    <path d="M176 276V351" />
+    <path d="M266 353V278" stroke-dasharray="5 4" />
+  </g>
+  <text x="31" y="117">HTTP</text>
+  <text x="87" y="107">answer, or</text>
+  <text x="87" y="126">429 or 403</text>
+  <text x="213" y="107">reads the state,</text>
+  <text x="213" y="126">port 8081</text>
+  <text x="31" y="319">HTTP</text>
+  <text x="87" y="319">answer</text>
+  <text x="183" y="309">8 numbers</text>
+  <text x="183" y="328">per client</text>
+  <text x="273" y="319">scores</text>
+</svg>
