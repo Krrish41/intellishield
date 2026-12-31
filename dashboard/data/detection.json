@@ -1,0 +1,362 @@
+{
+  "measured": "2026-12-31",
+  "script": "python -m ml_engine.evaluate",
+  "burst": 200.0,
+  "refill_per_second": 50.0,
+  "seconds_per_generated_client": 30,
+  "attackers": 1800,
+  "real_visitors": 1576,
+  "overall": {
+    "bucket": {
+      "attackers_with_refusals": 292,
+      "visitors_with_refusals": 0,
+      "recall_percent": 16.22,
+      "precision_percent": 100.0
+    },
+    "rules": {
+      "attackers_with_refusals": 1179,
+      "visitors_with_refusals": 0,
+      "recall_percent": 65.5,
+      "precision_percent": 100.0,
+      "roc_auc_of_highest_score": 0.829
+    },
+    "model": {
+      "attackers_with_refusals": 357,
+      "visitors_with_refusals": 0,
+      "recall_percent": 19.83,
+      "precision_percent": 100.0,
+      "roc_auc_of_highest_score": 0.755
+    },
+    "both": {
+      "attackers_with_refusals": 1179,
+      "visitors_with_refusals": 0,
+      "recall_percent": 65.5,
+      "precision_percent": 100.0,
+      "roc_auc_of_highest_score": 0.873
+    }
+  },
+  "harmless": {
+    "real library visitor": {
+      "clients": 1576,
+      "requests": 140480,
+      "bucket": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "rules": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "model": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 9,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": 10.5
+      },
+      "both": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 9,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": 10.5
+      }
+    },
+    "visitor": {
+      "clients": 300,
+      "requests": 9725,
+      "bucket": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "rules": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "model": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 18,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": 5.5
+      },
+      "both": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 18,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": 5.5
+      }
+    },
+    "office": {
+      "clients": 300,
+      "requests": 261181,
+      "bucket": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "rules": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "model": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 39,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": 0.5
+      },
+      "both": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 39,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": 0.5
+      }
+    },
+    "poller": {
+      "clients": 300,
+      "requests": 3683,
+      "bucket": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "rules": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "model": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "both": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      }
+    }
+  },
+  "attacks": {
+    "flood": {
+      "clients": 300,
+      "requests": 1598939,
+      "bucket": {
+        "requests_refused_percent": 68.16,
+        "clients_with_a_refusal": 292,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "rules": {
+        "requests_refused_percent": 95.53,
+        "clients_with_a_refusal": 300,
+        "clients_slowed_or_blocked": 300,
+        "clients_blocked": 300,
+        "median_seconds_to_first_action": 1.5
+      },
+      "model": {
+        "requests_refused_percent": 68.16,
+        "clients_with_a_refusal": 292,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "both": {
+        "requests_refused_percent": 95.53,
+        "clients_with_a_refusal": 300,
+        "clients_slowed_or_blocked": 300,
+        "clients_blocked": 300,
+        "median_seconds_to_first_action": 1.5
+      }
+    },
+    "scraper": {
+      "clients": 300,
+      "requests": 40577,
+      "bucket": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "rules": {
+        "requests_refused_percent": 80.93,
+        "clients_with_a_refusal": 300,
+        "clients_slowed_or_blocked": 300,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": 2.5
+      },
+      "model": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "both": {
+        "requests_refused_percent": 80.93,
+        "clients_with_a_refusal": 300,
+        "clients_slowed_or_blocked": 300,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": 2.5
+      }
+    },
+    "careful scraper": {
+      "clients": 300,
+      "requests": 23824,
+      "bucket": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "rules": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "model": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "both": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      }
+    },
+    "password guesser": {
+      "clients": 300,
+      "requests": 36758,
+      "bucket": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "rules": {
+        "requests_refused_percent": 91.77,
+        "clients_with_a_refusal": 300,
+        "clients_slowed_or_blocked": 300,
+        "clients_blocked": 300,
+        "median_seconds_to_first_action": 2.5
+      },
+      "model": {
+        "requests_refused_percent": 9.24,
+        "clients_with_a_refusal": 65,
+        "clients_slowed_or_blocked": 300,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": 1.0
+      },
+      "both": {
+        "requests_refused_percent": 91.77,
+        "clients_with_a_refusal": 300,
+        "clients_slowed_or_blocked": 300,
+        "clients_blocked": 300,
+        "median_seconds_to_first_action": 1.0
+      }
+    },
+    "slow password guesser": {
+      "clients": 300,
+      "requests": 4642,
+      "bucket": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "rules": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "model": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 283,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": 4.0
+      },
+      "both": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 283,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": 4.0
+      }
+    },
+    "path prober": {
+      "clients": 300,
+      "requests": 63923,
+      "bucket": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "rules": {
+        "requests_refused_percent": 76.62,
+        "clients_with_a_refusal": 279,
+        "clients_slowed_or_blocked": 285,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": 3.0
+      },
+      "model": {
+        "requests_refused_percent": 0.0,
+        "clients_with_a_refusal": 0,
+        "clients_slowed_or_blocked": 0,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": null
+      },
+      "both": {
+        "requests_refused_percent": 76.62,
+        "clients_with_a_refusal": 279,
+        "clients_slowed_or_blocked": 285,
+        "clients_blocked": 0,
+        "median_seconds_to_first_action": 3.0
+      }
+    }
+  }
+}
