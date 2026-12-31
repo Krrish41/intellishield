@@ -7,6 +7,8 @@ import { FIELDS, LEAD, YOU, YOUR_RATE } from "./shared.js";
 const START_LEVEL = 0.45;
 /** Whoever holds longer than this sends like a script */
 const HOLD_MS = 220;
+/** If one picture takes longer than this, a still one is shown */
+const TOO_SLOW_MS = 80;
 const NAMES = { flood: "that many requests for one page is a flood", "fixed timer": "no person is that regular" };
 
 export function flood() {
@@ -69,8 +71,7 @@ export function flood() {
   let frame = 0;
   let written = 0;
   let timer = 0;
-  /** Durations of the first pictures, to find out whether this computer is fast enough */
-  let first = [];
+  let measured = false;
   let redraw = false;
 
   const ask = (more = {}) => {
@@ -84,6 +85,12 @@ export function flood() {
       scene?.add(data.lights);
       waiting.push(data.lights);
       waiting.at(-1).at = 0;
+      if (!measured && scene && !calm) {
+        measured = true;
+        calm = scene.drawingTime(LEAD) >= TOO_SLOW_MS;
+        if (calm) newPicture();
+        run();
+      }
     }
     you = data.you;
     if (redraw && data.at >= now) {
@@ -93,7 +100,11 @@ export function flood() {
       scene?.draw(now, 0.016);
     }
   };
-  worker.onerror = () => (answer.textContent = "The simulation could not be loaded. Check the connection and load the page again.");
+  worker.onerror = () => {
+    answer.textContent = "The simulation could not be loaded. Check the connection and load the page again.";
+    measured = true;
+    run();
+  };
 
   /** Counts a request when its light reaches the shield, not before. */
   function arrivals() {
@@ -133,10 +144,6 @@ export function flood() {
 
   function step(time) {
     frame = requestAnimationFrame(step);
-    if (first.length < 11 && first.push(time - before) === 11) {
-      // The first one also holds the start of the graphics card.
-      if (first.slice(1).sort((a, b) => a - b)[5] >= 80) return beCalm();
-    }
     const passed = Math.min(0.05, (time - before) / 1000);
     before = time;
     tick(passed);
@@ -164,16 +171,13 @@ export function flood() {
     redraw = true;
     ask();
   }
-  function beCalm() {
-    calm = true;
-    newPicture();
-    run();
-  }
 
   function run() {
     cancelAnimationFrame(frame);
     clearInterval(timer);
     if (!visible || document.hidden) return;
+    // The first lights are needed to measure how long a picture takes.
+    if (!measured && scene && !calm) return busy || ask();
     if (calm) timer = setInterval(tick, 250, 0.25);
     else frame = requestAnimationFrame((time) => ((before = time), step(time)));
   }

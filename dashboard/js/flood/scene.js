@@ -336,6 +336,23 @@ export class Scene {
     this.yours = near.map((v, i) => v + (far[i] - v) * share);
   }
 
+  /**
+   * Milliseconds for one picture, the shortest of three. The time between two frames says nothing about
+   * this computer: a covered window gets one frame per second. Reading a pixel waits until all is drawn.
+   */
+  drawingTime(now) {
+    const { gl } = this;
+    const pixel = new Uint8Array(4);
+    const once = () => {
+      const start = performance.now();
+      this.draw(now, 0);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      return performance.now() - start;
+    };
+    once(); // builds the shaders
+    return Math.min(once(), once(), once());
+  }
+
   draw(now, passed) {
     const { gl, programs } = this;
     this.resize();
