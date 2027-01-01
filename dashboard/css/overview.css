@@ -34,10 +34,6 @@
   color: #b9d3d6;
 }
 
-.on-scene header nav a[aria-current] {
-  border-color: var(--people);
-}
-
 .on-scene #theme {
   display: none;
 }
@@ -49,8 +45,7 @@ body.on-scene {
 .on-scene footer {
   max-width: 1328px;
   padding-inline: clamp(16px, 4vw, 56px);
-  border-color: #ffffff24;
-  color: #cfe3e5;
+  color: #b9d3d6;
 }
 
 .on-scene main {
