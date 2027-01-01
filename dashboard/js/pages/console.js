@@ -1,4 +1,5 @@
 import { RateChart } from "../charts.js";
+import { choice } from "../choice.js";
 import { capital, h, number, table } from "../dom.js";
 import { FEATURES } from "../model.js";
 import { RUN_SECONDS } from "../simulation.js";
@@ -19,13 +20,15 @@ export async function render() {
   const message = h("p", { class: "hint", role: "status" });
   const clientBox = h("div");
   const eventBox = h("div");
-  const search = h("input", { type: "search", placeholder: "Address", "aria-label": "Filter by address", oninput: draw });
-  const state = h(
-    "select",
-    { "aria-label": "Filter by state", onchange: draw },
-    h("option", { value: "" }, "Every state"),
-    Object.entries(STATES).map(([value, name]) => h("option", { value }, name)),
-  );
+  const search = h("input", {
+    type: "text",
+    autocomplete: "off",
+    spellcheck: "false",
+    placeholder: "Address",
+    "aria-label": "Filter by address",
+    oninput: draw,
+  });
+  const state = choice("Filter by state", [["", "Every state"], ...Object.entries(STATES)], draw);
   let open = null;
   let last = { clients: [], events: [], history: [], clients_total: 0, totals: { forwarded: 0, throttled: 0, blocked: 0 } };
   let timer;

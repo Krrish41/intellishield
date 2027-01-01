@@ -32,6 +32,7 @@ export async function render() {
 
   function draw() {
     const values = sliders.map(({ input }) => Number(input.value));
+    sliders.forEach(({ feature, input }, i) => input.style.setProperty("--at", values[i] / feature.max));
     sliders.forEach(({ feature, output }, i) => (output.textContent = number(values[i], feature.max > 100 ? 1 : 2)));
     const samples = Math.round(values[0] * model.WINDOW_SECONDS);
     const byModel = forest.score(values);
