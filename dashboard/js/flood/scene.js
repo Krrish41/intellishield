@@ -236,7 +236,9 @@ export class Scene {
     this.marks = new Float32Array(HITS * 3);
     this.nextHit = 0;
     this.lit = new Float32Array(WINDOWS).fill(0.25);
+    /** Where the camera leans to, and the place of the mouse that it follows */
     this.look = [0, 0];
+    this.target = [0, 0];
     this.yours = [-9, -1, 2];
     this.pressure = 0;
 
@@ -356,6 +358,7 @@ export class Scene {
   draw(now, passed) {
     const { gl, programs } = this;
     this.resize();
+    this.look = this.look.map((v, i) => v + (this.target[i] - v) * (1 - Math.exp(-passed * 7.7)));
     this.camera();
     for (let i = 0; i < WINDOWS; i++) this.lit[i] = 0.22 + (this.lit[i] - 0.22) * Math.exp(-passed * 1.8);
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);

@@ -205,8 +205,7 @@ export function flood() {
   }
   function look(event) {
     if (event.pointerType !== "mouse" || !scene) return;
-    scene.target = [event.clientX / innerWidth - 0.5, 0.5 - event.clientY / innerHeight];
-    scene.look = scene.look.map((v, i) => v + (scene.target[i] * 2 - v) * 0.12);
+    scene.target = [event.clientX / innerWidth * 2 - 1, 1 - event.clientY / innerHeight * 2];
   }
 
   canvas.addEventListener("pointerdown", press);

@@ -255,14 +255,17 @@ body.on-scene {
   color: #d5e8e9;
 }
 
-.flood .send {
+.flood :is(.send, .quiet) {
   min-height: 52px;
   padding-inline: 22px;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.flood .send {
   border: 0;
   background: var(--mine);
   color: #04202c;
-  font-size: 18px;
-  font-weight: 650;
   touch-action: manipulation;
   transition: transform 0.12s ease-out;
   user-select: none;
@@ -279,7 +282,6 @@ body.on-scene {
 }
 
 .flood .quiet {
-  min-height: 52px;
   border-color: #ffffff55;
   background: #04202c99;
   color: #f4fbfb;
