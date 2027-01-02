@@ -36,8 +36,9 @@ export async function render() {
         "section",
         { class: "wide gaps" },
         h("h2", {}, "What still gets through"),
-        h("p", {}, "A scraper that pauses at random. A password guesser who tries once every few seconds. A flood from very many addresses at once. The tests stopped none of them."),
-        h("p", {}, h("a", { href: "#/results" }, "All results and limits")),
+        h("p", {}, "Three patterns that the tests did not stop."),
+        h("ul", {}, GAPS.map(([name, text, moments]) => h("li", {}, h("strong", {}, name), h("span", {}, text), rhythm(moments)))),
+        h("p", {}, h("a", { class: "button", href: "#/results" }, "All results and limits")),
       ),
       h(
         "section",
@@ -74,7 +75,14 @@ export async function render() {
   };
 }
 
-/** How long a visitor waits for one answer, as three lights that cross the page. */
+/** A sketch of when the requests come, in hundredths of the width. */
+function rhythm(moments) {
+  const line = h("div", { class: "rhythm", "aria-hidden": "true" }, moments.map(() => h("i", {})));
+  moments.forEach((at, i) => (line.children[i].style.left = `${at}%`));
+  return line;
+}
+
+/** How long a visitor waits for one answer, as three lights that cross the page. On a phone there is no way to cross, so they grow into bars. */
 function race(during) {
   const rows = [
     ["Quiet shop", during["no flood"], "people"],
@@ -86,9 +94,15 @@ function race(during) {
     const element = h("div", { class: "lane" }, h("span", {}, name), h("div", { class: "track" }, light), h("strong", {}, `${number(ms, 1)} ms`));
     return { ms, light, element };
   });
+  const longest = Math.max(...rows.map(({ ms }) => ms));
+  for (const { light, ms } of rows) light.style.setProperty("--share", ms / longest);
   const run = () => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     for (const { light, ms } of rows) {
+      if (matchMedia("(max-width: 640px)").matches) {
+        light.animate([{ transform: "scaleX(0)" }, { transform: "none" }], { duration: ms * SLOWER });
+        continue;
+      }
       const way = light.parentElement.clientWidth - light.clientWidth;
       light.animate([{ transform: "none" }, { transform: `translateX(${way}px)` }], { duration: ms * SLOWER, fill: "forwards" });
     }
@@ -112,6 +126,12 @@ function race(during) {
   watcher.observe(element.querySelector(".lanes"));
   return element;
 }
+
+const GAPS = [
+  ["Careful scraper", "It pauses at random, like a person who reads.", [1, 9, 13, 27, 31, 46, 52, 71, 76, 94]],
+  ["Patient password guesser", "It tries once every few seconds.", [6, 35, 64, 93]],
+  ["Flood from very many addresses", "Each address sends too little to stand out.", Array.from({ length: 50 }, (_, i) => i * 2 + 0.5)],
+];
 
 const FEATURES = [
   [

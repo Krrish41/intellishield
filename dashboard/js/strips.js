@@ -88,11 +88,12 @@ function draw(canvas, { seen, solved, id }) {
   const context = canvas.getContext("2d");
   const style = getComputedStyle(canvas);
   const bot = !kindOf(id).harmless;
+  const thick = Math.max(1.5, 1.6 * ratio);
   for (const { t, action } of seen) {
     const refused = solved && action !== "forward";
     context.fillStyle = style.getPropertyValue(solved && bot ? "--bots" : "--people");
     context.globalAlpha = refused ? 0.55 : 0.95;
     const tall = refused ? 0.28 : 1;
-    context.fillRect((t / SECONDS) * width, height * (1 - tall), Math.max(1.5, 1.6 * ratio), height * tall);
+    context.fillRect((t / SECONDS) * (width - thick), height * (1 - tall), thick, height * tall);
   }
 }
